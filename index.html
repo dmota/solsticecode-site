@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solstice Code · Mobile development studio</title>
+<meta name="description" content="Solstice Code is a mobile development studio based in Brazil. We design and build iOS and Android apps for teams around the world.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1726);
+--ink:light-dark(#10223a,#e8f0f8);
+--soft:light-dark(#4a5b70,#a9bacd);
+--navy:#14213D;
+--navy-soft:#C9D1E3;
+--sun:#E8833A;
+--band:light-dark(#eef2f8,#111f36);
+--deep:light-dark(#14213D,#070f1c);
+--line:light-dark(#dbe4ee,#1f3550);
+--card:light-dark(#f4f8fb,#102238);
+--accent:#E8833A;
+--accent-ink:light-dark(#c2530a,#ff9a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,-apple-system,sans-serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.02em}
+h2{font-size:clamp(32px,4vw,44px);letter-spacing:-.015em}
+h3{font-size:21px;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+header{background:var(--navy);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:600 20px/1 Outfit,Inter,sans-serif;text-decoration:none}
+nav{display:flex;gap:24px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding-block:56px 72px}
+.hero p{font-size:clamp(18px,2vw,21px);max-width:34em;margin-top:22px;color:var(--navy-soft)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;min-width:180px;padding:0 22px;border-radius:10px;font-weight:500;line-height:1.2;text-align:center;text-decoration:none;border:2px solid #fff;color:#fff}
+.btn.main{background:var(--sun);border-color:var(--sun);color:var(--navy)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,nav a:focus-visible,.mail:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.art{width:100%;max-width:420px;justify-self:center}
+section{padding-block:88px}
+.lead{color:var(--soft);font-size:19px;max-width:38em;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+.svc{background:var(--card);border-radius:16px;padding:28px}
+.svc svg{width:44px;height:44px;margin-bottom:20px}
+.fi{fill:var(--ink)}.st{stroke:var(--ink)}
+.svc p{color:var(--soft);margin-top:10px}
+.how{background:var(--band)}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.pr{border-top:1px solid var(--line);padding-block:22px}
+.pr:first-child{border-top:0;padding-top:0}
+.pr p{color:var(--soft);margin-top:8px}
+.tech{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;padding:0;list-style:none}
+.tech li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+.contact .split{align-items:center}
+.mail{display:inline-block;margin-top:24px;font:600 clamp(24px,3vw,34px)/1.2 Outfit,Inter,sans-serif;color:var(--accent-ink);text-decoration:none;overflow-wrap:anywhere}
+.mail:hover{text-decoration:underline;text-underline-offset:6px}
+.co{background:var(--card);border-radius:16px;padding:28px}
+.co h3{margin-bottom:18px}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px}
+dt{color:var(--soft)}
+dd{margin:0;overflow-wrap:anywhere}
+footer{background:var(--deep);color:var(--navy-soft);font-size:15px;padding-block:28px}
+@media(max-width:860px){
+.hero,.split{grid-template-columns:minmax(0,1fr);gap:40px}
+.grid{grid-template-columns:minmax(0,1fr)}
+.art{max-width:320px}
+section{padding-block:64px}
+nav{gap:18px}}
+@media(max-width:600px){
+.w{padding:0 20px}
+.bar{padding-block:16px;row-gap:10px}
+nav{gap:16px;width:100%}
+nav a{font-size:14px}
+.hero{padding-block:32px 56px}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btn{min-width:0;padding:0 12px}
+.svc,.co{padding:22px}
+dl{grid-template-columns:minmax(0,1fr);gap:2px}
+dd{margin-bottom:12px}
+.tech li{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.art *{animation:none!important}}
+.wave{animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+</style>
+</head>
+<body>
+<header>
+<div class="w bar">
+<a class="logo" href="#top" aria-label="Solstice Code, home">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="16" r="8" fill="#E8833A"/><path d="M3 20h24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+Solstice Code</a>
+<nav aria-label="Main"><a href="#what-we-do">What we do</a><a href="#how-we-work">How we work</a><a href="#contact">Contact</a></nav>
+</div>
+<div class="w hero" id="top">
+<div>
+<h1>Mobile apps, built with care.</h1>
+<p>Solstice Code is a mobile development studio based in Brazil. We design and build iOS and Android apps for teams around the world.</p>
+<div class="btns"><a class="btn main" href="#what-we-do">What we do</a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+<svg class="art" viewBox="0 0 400 440" role="img" aria-label="Drawing of a phone showing a sound wave">
+<circle cx="250" cy="150" r="110" fill="#E8833A"/>
+<rect x="90" y="40" width="210" height="390" rx="34" fill="#0b1426" stroke="#3a4b70" stroke-width="3"/>
+<rect x="104" y="54" width="182" height="362" rx="24" fill="#f4f8fb"/>
+<rect x="165" y="66" width="60" height="8" rx="4" fill="#10223a"/>
+<rect x="122" y="98" width="96" height="12" rx="6" fill="#10223a"/>
+<rect x="122" y="120" width="140" height="8" rx="4" fill="#b8c7d6"/>
+<g class="wave" stroke="#6f8fd8" stroke-width="6" stroke-linecap="round">
+<path d="M130 230v20M146 215v50M162 200v80M178 222v36M194 190v100M210 210v60M226 226v28M242 205v70M258 218v44"/>
+</g>
+<path d="M122 330c30-30 50 20 80-8s45-22 70-4" fill="none" stroke="#E8833A" stroke-width="4" stroke-linecap="round"/>
+<rect x="122" y="360" width="146" height="34" rx="17" fill="#10223a"/>
+<rect x="150" y="374" width="90" height="6" rx="3" fill="#6f8fd8"/>
+</svg>
+</div>
+</header>
+
+<main>
+<section id="what-we-do">
+<div class="w">
+<h2>What we do</h2>
+<p class="lead">Senior engineering for teams that need a mobile app done well, from the first prototype to the store release.</p>
+<div class="grid">
+<article class="svc">
+<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="11" y="3" width="22" height="38" rx="5" class="fi"/><rect x="14" y="8" width="16" height="26" rx="2" fill="#6f8fd8"/><circle cx="22" cy="37.5" r="1.6" fill="#E8833A"/></svg>
+<h3>Mobile app development</h3>
+<p>Cross-platform apps in Flutter, with native Swift and Kotlin when a feature needs it. Clean, tested code your team can keep building on.</p>
+</article>
+<article class="svc">
+<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10" class="fi"/><path d="M9 22h4l3-9 5 18 4-13 3 7 2-3h5" fill="none" stroke="#E8833A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3>Real-time audio and music tech</h3>
+<p>Pitch detection, audio processing and music features that run on the device, with the low latency live use demands.</p>
+</article>
+<article class="svc">
+<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="4" width="16" height="12" rx="3" class="fi"/><rect x="25" y="4" width="16" height="12" rx="3" fill="#6f8fd8"/><rect x="14" y="28" width="16" height="12" rx="3" fill="#E8833A"/><path d="M11 16v6h22v-6M22 22v6" fill="none" class="st" stroke-width="2.4"/></svg>
+<h3>Architecture and technical leadership</h3>
+<p>Architecture plans, code reviews and hands-on guidance that help your team ship faster and keep the codebase healthy.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="how" id="how-we-work">
+<div class="w split">
+<div>
+<h2>How we work</h2>
+<p class="lead">More than ten years of building mobile apps taught us a few habits.</p>
+</div>
+<div>
+<div class="pr"><h3>Clear communication</h3><p>Regular updates in plain language, and honest answers about timelines and trade-offs.</p></div>
+<div class="pr"><h3>Quality from day one</h3><p>Tested, readable code and a clean architecture, so the app stays easy to change.</p></div>
+<div class="pr"><h3>Details that matter</h3><p>Performance, accessibility and small interactions get the same care as the big features.</p></div>
+</div>
+</div>
+<div class="w">
+<ul class="tech" aria-label="Technologies"><li>Flutter</li><li>Dart</li><li>Swift</li><li>Kotlin</li><li>Android NDK</li><li>Real-time audio</li><li>CI/CD</li></ul>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="w split">
+<div>
+<h2>Let's talk</h2>
+<p class="lead">Have a project in mind or a question? Write to us and we'll get back to you.</p>
+<a class="mail" href="mailto:hello@solsticecode.dev">hello@solsticecode.dev</a>
+</div>
+<div class="co">
+<h3>Company</h3>
+<dl>
+<dt>Legal name</dt><dd>Solstice Code LTDA</dd>
+<dt>CNPJ</dt><dd>[CNPJ as on the CNPJ card]</dd>
+<dt>Registered address</dt><dd>[Registered address as on the CNPJ card]</dd>
+<dt>Email</dt><dd>hello@solsticecode.dev</dd>
+</dl>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="w">© 2026 Solstice Code LTDA. Based in Brazil, working worldwide.</div></footer>
+</body>
+</html>
